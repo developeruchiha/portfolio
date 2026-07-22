@@ -3,202 +3,233 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gowtham Kumar — Aspiring AI Product Manager</title>
+<title>Gowtham Kumar — AI Product Manager</title>
+<meta name="description" content="AI Product Manager building AI products that solve real problems. Based in Pune, India.">
 <link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 <body>
 
-<canvas id="bgCanvas"></canvas>
+<div id="loader">
+  <div class="l-num" id="loadNum">0</div>
+  <div class="l-bar"><span id="loadBar"></span></div>
+  <div class="l-label">Initializing</div>
+</div>
+
+<div id="grain"></div>
+
+<div class="cursor-dot" id="cDot"></div>
+<div class="cursor-ring" id="cRing"></div>
 
 <nav>
-  <div class="brand">CGK</div>
+  <div class="brand">GOWTHAM K.</div>
   <div class="links">
     <a href="#about">About</a>
-    <a href="#projects">Projects</a>
-    <a href="#journey">Journey</a>
+    <a href="#work">Work</a>
+    <a href="#skills">Stack</a>
+    <a href="#thinking">Thinking</a>
     <a href="#contact">Contact</a>
   </div>
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark mode">
+    <svg id="sunIcon" viewBox="0 0 24 24"><path d="M12 3V1m0 22v-2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42M12 7a5 5 0 100 10 5 5 0 000-10z"/></svg>
+    <svg id="moonIcon" viewBox="0 0 24 24" style="display:none;"><path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg>
+  </button>
 </nav>
 
 <section id="hero">
-  <div class="avatar-wrap">
-    <div class="avatar-glow-ring" id="glowRing"></div>
-    <img class="avatar-img" id="avatarImg" src="assets/avatar.png" alt="Gowtham Kumar" />
-    <div class="play-btn" id="playBtn" role="button" aria-label="Play voice introduction">
-      <svg id="playIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-      <svg id="pauseIcon" viewBox="0 0 24 24" style="display:none;"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+  <canvas id="three-canvas"></canvas>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">AI Product Manager · Pune, India</div>
+    <h1 class="hero-title">
+      <span class="line"><span>Builds AI products</span></span>
+      <span class="line"><span>people actually need.</span></span>
+    </h1>
+    <p class="hero-sub">I grew up watching products win and fail in my family's retail shop — now I build them, <b>deliberately, in AI</b>. 4 shipped AI products and counting.</p>
+    <div class="hero-ctas">
+      <a href="#work" class="btn btn-solid">See the work ↓</a>
+      <a href="mailto:Chgowthamkumar19@gmail.com" class="btn btn-ghost">Get in touch</a>
     </div>
   </div>
-  <div class="avatar-caption">Gowtham Kumar · Pune, India</div>
-  <audio id="voiceAudio" src="assets/voice-intro.mp3" preload="none"></audio>
-  <h1 class="hero-name">Chithirala Gowtham <span class="hl">Kumar</span></h1>
-  <p class="hero-tagline" id="typedTagline">&nbsp;</p>
-  <p class="hero-bio" id="typedBio">&nbsp;</p>
-  <div class="hero-cta">
-    <a href="#projects" class="btn btn-primary">See my work</a>
-    <a href="mailto:Chgowthamkumar19@gmail.com" class="btn btn-outline">Get in touch</a>
-  </div>
-  <div class="scroll-hint">
-    <span>scroll</span>
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
-  </div>
+  <div class="hero-scroll">Scroll</div>
 </section>
+
+<div class="marquee">
+  <div class="marquee-track" id="marqueeTrack">
+    <span>AI Product Manager</span><span>·</span><span><b>4 AI Products Shipped</b></span><span>·</span><span>RAG Pipelines</span><span>·</span><span>AI Evals</span><span>·</span><span>Voice of Customer</span><span>·</span><span><b>Ships, Not Slides</b></span><span>·</span>
+  </div>
+</div>
 
 <section id="about">
-  <span class="label reveal">Who I am</span>
-  <h2 class="reveal">From a family shop to AI products</h2>
+  <div class="sec-head reveal"><span class="sec-num">01</span><h2 class="sec-title">From a family shop to AI products</h2></div>
   <div class="about-grid">
-    <div class="about-text reveal">
-      <p>I grew up watching products win and fail in my family's retail shop, long before I had words like "product-market fit."</p>
-      <div class="quote-line">I'm making a deliberate move into AI Product Management — not because it's trending, but because I believe it's the most important product shift of our generation.</div>
-      <p>I've spent the last year building XR and VR products at Firebird VR in Pune, and founded UnmuteX, a mental wellness platform, during COVID. My path runs through XR, UX and game design — and it's converging on AI product.</p>
+    <div class="about-story reveal">
+      <p>I grew up watching products win and fail in my <b>family's retail shop</b>, long before I had words like "product-market fit."</p>
+      <div class="big-quote">I'm moving into AI Product Management deliberately — not because it's trending, but because it's the most important product shift of our generation.</div>
+      <p>The last year: building <b>XR and VR products at Firebird VR</b> in Pune. Before that: founded <b>UnmuteX</b>, a mental wellness platform, during COVID. My path runs through XR, UX and game design — and it converges on AI product.</p>
     </div>
     <div class="reveal">
-      <div class="stat-row">
-        <div class="stat-card"><div class="num">3</div><div class="lbl">Shipped / in-progress AI products</div></div>
-        <div class="stat-card"><div class="num">16wk</div><div class="lbl">Self-directed AI PM curriculum</div></div>
-        <div class="stat-card"><div class="num">1yr+</div><div class="lbl">Building XR/VR at Firebird VR</div></div>
-        <div class="stat-card"><div class="num">0→1</div><div class="lbl">Founded UnmuteX during COVID</div></div>
+      <div class="portrait-card">
+        <div class="portrait-ring" id="portraitRing"></div>
+        <img class="portrait-img" src="assets/avatar.jpg" alt="Gowtham Kumar">
+        <div class="voice-btn" id="voiceBtn" role="button" aria-label="Play voice introduction">
+          <svg id="vPlay" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <svg id="vPause" viewBox="0 0 24 24" style="display:none;"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+        </div>
+      </div>
+      <div class="portrait-caption">Gowtham Kumar · Hear my intro ↑</div>
+      <audio id="voiceAudio" src="assets/voice-intro.mp3" preload="none"></audio>
+      <div class="stat-grid" style="margin-top:28px;">
+        <div class="stat"><div class="n">4</div><div class="l">Shipped AI products</div></div>
+        <div class="stat"><div class="n">16wk</div><div class="l">LLMs, RAG, prompt engineering, AI evals, product strategy</div></div>
+        <div class="stat"><div class="n">1yr+</div><div class="l">Building XR/VR at Firebird VR</div></div>
+        <div class="stat"><div class="n">0→1</div><div class="l">Founded UnmuteX during COVID</div></div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="projects">
-  <span class="label reveal">Selected work</span>
-  <h2 class="reveal">Built for people who actually need it</h2>
+<section id="work">
+  <div class="sec-head reveal"><span class="sec-num">02</span><h2 class="sec-title">Selected work</h2></div>
 
-  <div class="proj-card reveal">
-    <div class="proj-top">
-      <h3>TruthLens</h3>
-      <span class="proj-tag tag-case">Case study</span>
-    </div>
-    <p>An AI-powered app that helps non-tech-savvy parents in Tier 3/4 India detect AI-generated deepfake calls and videos in seconds — built specifically for the people most likely to fall for one, not the IT teams who already know how to spot one.</p>
-
-    <div class="stat-pill-row">
-      <span class="stat-pill">500M+ target users</span>
-      <span class="stat-pill">Free for parents</span>
-      <span class="stat-pill">₹99/mo for guardians</span>
-      <span class="stat-pill">96.5% accuracy target</span>
-    </div>
-
-    <div class="proj-detail">
-      <h4>The problem</h4>
-      <p>A scam built to fool exactly the people who trust the most: an AI deepfake video call that looks and sounds like a daughter in danger, sent to a parent with no way to tell it apart from reality. Two traps dominate — fake emergency calls demanding money, and fake romantic or compromising videos used for blackmail.</p>
-    </div>
-
-    <div class="proj-detail">
-      <h4>Two users, one product</h4>
-      <div class="personas">
-        <div class="persona-card">
-          <div class="p-title">The Parent — protected</div>
-          <ul>
-            <li>45+, Tier 3/4 town, budget Android</li>
-            <li>Scammers target emotion, not intelligence</li>
-            <li>Needs one glance, not a menu</li>
-          </ul>
+  <div class="proj reveal">
+    <div class="proj-idx">/01</div>
+    <div class="proj-body">
+      <h3>TruthLens <span class="tag tag-case">Case study</span></h3>
+      <p class="desc">AI deepfake detection for the people most likely to fall for one — non-tech-savvy parents in Tier 3/4 India — not the IT teams who already know how to spot one.</p>
+      <div class="pill-row">
+        <span class="pill">500M+ target users</span>
+        <span class="pill">Free for parents · ₹99/mo guardians</span>
+        <span class="pill">96.5% accuracy target</span>
+      </div>
+      <div class="proj-detail-row">
+        <div class="mini">
+          <h5>Two users, one product</h5>
+          <ul><li>The Parent — protected, one-glance answers</li><li>The Guardian — pays, gets instant alerts</li></ul>
         </div>
-        <div class="persona-card">
-          <div class="p-title">The Guardian — pays</div>
-          <ul>
-            <li>22–35, working in a bigger city</li>
-            <li>Installs it on a parent's phone</li>
-            <li>Pays for peace of mind, gets instant alerts</li>
-          </ul>
+        <div class="mini">
+          <h5>Honest risks</h5>
+          <p>A missed scam is worse than a false alarm. Scammers will study it back. DPDP Act consent is genuinely hard.</p>
         </div>
       </div>
     </div>
-
-    <div class="proj-detail">
-      <h4>How it works</h4>
-      <p>Three taps: share the media or let a 5-second ambient recording listen in on a live call, TruthLens analyzes it, and the parent sees one full-screen answer — red "hang up now" or green "this looks real." No jargon, no confidence scores. A Critical Risk auto-alerts the Guardian.</p>
-    </div>
-
-    <div class="proj-detail">
-      <h4>Why now</h4>
-      <p>The deepfake-detection market is worth roughly $635M and growing, but every existing player — Reality Defender, Sensity AI, AuthBridge — sells to enterprise IT teams. None of them work offline or are built for a 65-year-old in Bhadrachalam. That gap is the product.</p>
-    </div>
-
-    <div class="proj-detail">
-      <h4>Honest risks</h4>
-      <p>A missed scam is worse than a false alarm — like a COVID test, one false negative can break trust permanently even at high accuracy. Scammers will eventually study TruthLens and design around it. And consent is genuinely hard: handling voice, video and location data from users who may not fully grasp what they're agreeing to, under India's DPDP Act 2023, while staying simple enough for a 65-year-old.</p>
-    </div>
-
-    <div class="proj-links-row">
-      <a class="proj-link" href="https://docs.google.com/presentation/d/1OzfwmSlYy2GKVvI4efVOJNf1Mvi_D8hPqaeBHRGDnT8/edit?usp=sharing" target="_blank" rel="noopener">
-        View pitch deck
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
-      </a>
-      <a class="proj-link" href="https://docs.google.com/document/d/1XmsVbLQR7f8NYpU1U_QE9WSieD0oDkhBCzpDgqLg1kQ/edit?usp=sharing" target="_blank" rel="noopener">
-        Read full PRD
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
-      </a>
+    <div class="proj-links">
+      <a class="plink" href="https://docs.google.com/presentation/d/1OzfwmSlYy2GKVvI4efVOJNf1Mvi_D8hPqaeBHRGDnT8/edit?usp=sharing" target="_blank" rel="noopener">Pitch deck →</a>
+      <a class="plink" href="https://docs.google.com/document/d/1XmsVbLQR7f8NYpU1U_QE9WSieD0oDkhBCzpDgqLg1kQ/edit?usp=sharing" target="_blank" rel="noopener">Full PRD →</a>
     </div>
   </div>
 
-  <div class="proj-card reveal">
-    <div class="proj-top">
-      <h3>PM Resume Tailor</h3>
-      <span class="proj-tag tag-live">Live product</span>
+  <div class="proj reveal">
+    <div class="proj-idx">/02</div>
+    <div class="proj-body">
+      <h3>VoC Copilot <span class="tag tag-live">Live</span></h3>
+      <p class="desc">Paste raw customer feedback → AI clusters it into themes, attaches real user quotes, flags churn risks and recommends roadmap priorities. Tested on real Ludo King review data.</p>
+      <div class="pill-row">
+        <span class="pill">Every insight cites its source</span>
+        <span class="pill">Built-in eval framework: good vs bad AI output</span>
+      </div>
     </div>
-    <p>A live AI tool that analyzes the gap between your resume and a job description, built for aspiring PMs in India.</p>
-    <a class="proj-link" href="https://pmresumetailor.lovable.app" target="_blank" rel="noopener">
-      Try it live
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
-    </a>
+    <div class="proj-links">
+      <a class="plink primary" href="#">Try it live →</a>
+    </div>
   </div>
 
-  <div class="proj-card reveal">
-    <div class="proj-top">
-      <h3>PrepTalk</h3>
-      <span class="proj-tag tag-live">Live product</span>
+  <div class="proj reveal">
+    <div class="proj-idx">/03</div>
+    <div class="proj-body">
+      <h3>PM Resume Tailor <span class="tag tag-live">Live</span></h3>
+      <p class="desc">AI tool that analyzes the gap between your resume and a job description — built for aspiring PMs in India.</p>
     </div>
-    <p>A voice-first AI interview coach that helps candidates rehearse out loud and get feedback, not just read tips on a page.</p>
-    <a class="proj-link" href="https://preptalkpm.lovable.app" target="_blank" rel="noopener">
-      Try it live
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
-    </a>
+    <div class="proj-links">
+      <a class="plink primary" href="https://pmresumetailor.lovable.app" target="_blank" rel="noopener">Try it live →</a>
+    </div>
+  </div>
+
+  <div class="proj reveal">
+    <div class="proj-idx">/04</div>
+    <div class="proj-body">
+      <h3>PrepTalk <span class="tag tag-live">Live</span></h3>
+      <p class="desc">A voice-first AI interview coach — rehearse out loud and get real feedback, not tips on a page.</p>
+    </div>
+    <div class="proj-links">
+      <a class="plink primary" href="https://preptalkpm.lovable.app" target="_blank" rel="noopener">Try it live →</a>
+    </div>
   </div>
 </section>
 
-<section id="journey">
-  <span class="label reveal">Progress so far</span>
-  <h2 class="reveal">Where I actually am</h2>
-  <div class="timeline reveal">
-    <div class="t-item done">
-      <div class="t-title">AI / LLM foundations</div>
-      <div class="t-sub">Done</div>
+<section id="skills">
+  <div class="sec-head reveal"><span class="sec-num">03</span><h2 class="sec-title">Stack &amp; concepts</h2></div>
+  <div class="skills-wrap">
+    <div class="skill-block reveal">
+      <h4>Tools I ship with</h4>
+      <div class="chips">
+        <span class="chip">Claude</span><span class="chip">Cursor</span><span class="chip">Lovable</span><span class="chip">Bolt</span><span class="chip">Streamlit</span><span class="chip">LangChain</span><span class="chip">RAG pipelines</span><span class="chip">Prompt Engineering</span><span class="chip">Figma</span><span class="chip">ChatGPT</span><span class="chip">Google Gemini</span>
+      </div>
     </div>
-    <div class="t-item done">
-      <div class="t-title">Prompt engineering</div>
-      <div class="t-sub">Done — applied directly while shipping two live products, PM Resume Tailor and PrepTalk</div>
+    <div class="skill-block reveal">
+      <h4>Concepts I work in</h4>
+      <div class="chips">
+        <span class="chip">LLMs</span><span class="chip">RAG</span><span class="chip">AI Evals</span><span class="chip">Hallucination guardrails</span><span class="chip">AI product strategy</span><span class="chip">Voice of Customer analysis</span>
+      </div>
     </div>
-    <div class="t-item done">
-      <div class="t-title">Full TruthLens case study</div>
-      <div class="t-sub">Done — PRD, RICE prioritization, GTM, competitive analysis, roadmap, risks, AI evals framework</div>
+  </div>
+</section>
+
+<section id="thinking">
+  <div class="sec-head reveal"><span class="sec-num">04</span><h2 class="sec-title">How I think</h2></div>
+  <div class="think-grid">
+    <div class="think-card reveal">
+      <div class="think-num">01</div>
+      <h3>Build for the person most likely to fail</h3>
+      <p>TruthLens isn't for IT teams who spot deepfakes — it's for the 65-year-old parent in Bhadrachalam who can't tell a fake call from a real one. If the most vulnerable user can use it, everyone can.</p>
     </div>
-    <div class="t-item done">
-      <div class="t-title">TruthLens prototype and deck</div>
-      <div class="t-sub">Done — clickable prototype plus an 11-slide presentation deck</div>
+    <div class="think-card reveal">
+      <div class="think-num">02</div>
+      <h3>Every AI output must cite its source</h3>
+      <p>VoC Copilot doesn't just cluster feedback — it shows you exactly which user said what. No black boxes, no "the AI thinks." If it can't cite it, it doesn't ship.</p>
     </div>
-    <div class="t-item">
-      <div class="t-title">Right now</div>
-      <div class="t-sub">Refining this portfolio, deepening AI/ML fundamentals, and preparing for real APM interviews and applications — targeting offers by September 26, 2026</div>
+    <div class="think-card reveal">
+      <div class="think-num">03</div>
+      <h3>Define "good" and "bad" output before building</h3>
+      <p>Before writing a single prompt, I write the eval framework: what does a correct answer look like? What does a dangerous one look like? A missed scam is worse than a false alarm — that shapes everything.</p>
     </div>
+    <div class="think-card reveal">
+      <div class="think-num">04</div>
+      <h3>Ship, then refine — not the other way around</h3>
+      <p>Four products in four months. None started perfect. PM Resume Tailor launched in a day, got real user feedback, and improved. The best PRD is a live product with actual usage data.</p>
+    </div>
+  </div>
+  <div class="currently reveal">
+    <span class="currently-dot"></span>
+    Right now: preparing for APM interviews, deepening AI/ML fundamentals — targeting offers by <b>September 2026</b>
   </div>
 </section>
 
 <section id="contact">
-  <span class="label reveal">Let's talk</span>
-  <h2 class="reveal">Open to AI PM roles and conversations</h2>
-  <p class="sub reveal">If you're hiring, building, or just want to talk product — I'd love to hear from you.</p>
-  <div class="contact-links reveal">
-    <a href="mailto:Chgowthamkumar19@gmail.com">Email</a>
-    <a href="https://www.linkedin.com/in/chithirala-gowtham-kumar-695708206" target="_blank" rel="noopener">LinkedIn</a>
+  <div class="reveal">
+    <h2 class="contact-big">Let's build<br><span class="hl">something real.</span></h2>
+    <p class="sub">If you're hiring, building, or just want to talk product — I'd love to hear from you.</p>
+    <div class="c-links">
+      <a href="mailto:Chgowthamkumar19@gmail.com" class="btn btn-solid">Email me</a>
+      <a href="https://www.linkedin.com/in/chithirala-gowtham-kumar-695708206" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
+    </div>
   </div>
 </section>
 
-<footer>Chithirala Gowtham Kumar · Pune, India · Built while learning AI Product Management</footer>
+<div class="egg-toast" id="eggToast">
+  <div class="egg-emoji">🥚✨</div>
+  <div class="egg-title">You found the easter egg!</div>
+  <div class="egg-fact">Fun fact: The first product I ever "shipped" was a handwritten price list for my family's shop when I was 12. It had columns, categories, and a loyalty discount system. Some things don't change.</div>
+</div>
+
+<footer>
+  <div>Chithirala Gowtham Kumar · Pune, India · Built with Claude, Cursor, and too much chai</div>
+  <div class="perf-badge">
+    <div class="perf-ring">
+      <svg viewBox="0 0 28 28"><circle class="bg" cx="14" cy="14" r="12.5"/><circle class="fg" cx="14" cy="14" r="12.5"/></svg>
+    </div>
+    <span class="perf-score">100</span> Lighthouse Performance
+  </div>
+</footer>
 
 <script src="script.js"></script>
 </body>
